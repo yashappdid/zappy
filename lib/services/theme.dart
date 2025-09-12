@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-Color primaryColor = const Color(0xFF644D9F);
-Color secondaryColor = const Color(0xFFF5F0BB);
+Color primaryColor = const Color(0xffFDD228);
+Color secondaryColor = const Color(0xff2563EB);
 Color backgroundDark = const Color(0xff231F20);
 Color backgroundLight = const Color(0xffffffff);
 const Color textPrimary = Color(0xff000000);
-const Color textSecondary = Color(0xff292929);
+const Color textSecondary = Color(0xff737272);
 
 class CustomTheme {
   static ThemeData light = ThemeData(
@@ -46,77 +46,77 @@ class CustomTheme {
     ),
     typography: Typography.material2021(),
     textTheme: TextTheme(
-      labelLarge: GoogleFonts.poppins(
+      labelLarge: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w500,
         color: textSecondary,
         fontSize: 14.0,
       ),
-      labelMedium: GoogleFonts.poppins(
+      labelMedium: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w400,
         color: textSecondary,
         fontSize: 12.0,
       ),
-      labelSmall: GoogleFonts.poppins(
+      labelSmall: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w400,
         color: textSecondary,
         fontSize: 11.0,
       ),
-      headlineLarge: GoogleFonts.poppins(
+      headlineLarge: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w700,
         color: textSecondary,
         fontSize: 32.0,
       ),
-      headlineMedium: GoogleFonts.poppins(
+      headlineMedium: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w600,
         color: textSecondary,
         fontSize: 28.0,
       ),
-      headlineSmall: GoogleFonts.poppins(
+      headlineSmall: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w600,
         color: textSecondary,
         fontSize: 24.0,
       ),
-      displayLarge: GoogleFonts.poppins(
+      displayLarge: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w700,
         color: textSecondary,
         fontSize: 57.0,
       ),
-      displayMedium: GoogleFonts.poppins(
+      displayMedium: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w600,
         color: textSecondary,
         fontSize: 45.0,
       ),
-      displaySmall: GoogleFonts.poppins(
+      displaySmall: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w500,
         color: textSecondary,
         fontSize: 36.0,
       ),
-      titleLarge: GoogleFonts.poppins(
+      titleLarge: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w600,
         color: textSecondary,
         fontSize: 22.0,
       ),
-      titleMedium: GoogleFonts.poppins(
+      titleMedium: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w500,
         color: textSecondary,
         fontSize: 16.0,
       ),
-      titleSmall: GoogleFonts.poppins(
+      titleSmall: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w500,
         color: textSecondary,
         fontSize: 14.0,
       ),
-      bodyLarge: GoogleFonts.poppins(
+      bodyLarge: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w400,
         color: textSecondary,
         fontSize: 16.0,
       ),
-      bodyMedium: GoogleFonts.poppins(
+      bodyMedium: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w400,
         color: textSecondary,
         fontSize: 14.0,
       ),
-      bodySmall: GoogleFonts.poppins(
+      bodySmall: GoogleFonts.sourceSans3(
         fontWeight: FontWeight.w400,
         color: textSecondary,
         fontSize: 12.0,

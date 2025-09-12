@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 
 String getStringFromList(List<dynamic>? data) {
   String str = data.toString();
@@ -34,4 +35,9 @@ class AppConstants {
   static const String razorpayKey = 'razorpay_key';
   static const String recentOrders = 'recent_orders';
   static const String isUser = 'is_user';
+
+  static const double horizontalPadding = 16;
+  static const double verticalPadding = 12;
+  static const EdgeInsets screenPadding =
+      EdgeInsets.symmetric(horizontal: 16, vertical: 14);
 }

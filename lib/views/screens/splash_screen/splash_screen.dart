@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:zappy_rider/services/route_helper.dart';
+import 'package:zappy_rider/views/screens/splash_screen/components/onboarding1.dart';
 import '../../base/custom_widget.dart/custom_image.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -61,7 +63,14 @@ class _SplashScreenState extends State<SplashScreen> {
 //     });
 
     Timer.run(() {
-      Future.delayed(const Duration(seconds: 2), () {});
+      Future.delayed(const Duration(seconds: 2), () async {
+        await Navigator.pushReplacement(
+          context,
+          getCustomRoute(
+            child: Onboarding1(),
+          ),
+        );
+      });
       /*if (Get.find<AuthController>().isLoggedIn()) {
         Get.find<AuthController>().getUserProfileData().then((value) {
           Future.delayed(const Duration(seconds: 2), () {
@@ -101,7 +110,7 @@ class _SplashScreenState extends State<SplashScreen> {
         width: size.width,
         height: size.height,
         child: CustomImage(
-          path: Assets.imagesLogo,
+          path: Assets.imagesAppLogo,
           height: size.height * .3,
           width: size.height * .3,
         ),
