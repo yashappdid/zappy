@@ -1,145 +1,158 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:zappy_rider/generated/assets.dart';
+import 'package:zappy_rider/services/constants.dart';
+import 'package:zappy_rider/services/route_helper.dart';
+import 'package:zappy_rider/services/theme.dart';
+import 'package:zappy_rider/views/base/custom_widget.dart/common_button.dart';
+import 'package:zappy_rider/views/screens/auth_screens/opt_verification_screen.dart';
 
-import '../../../services/route_helper.dart';
-import '../../../services/theme.dart';
-import '../../base/custom_widget.dart/common_button.dart';
-import 'opt_verification_screen.dart';
-
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
-}
-
-class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _phoneNumberController = TextEditingController();
-
-  @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(
-        leading: const BackButton(color: Colors.black),
-        backgroundColor: Colors.transparent,
-        centerTitle: true,
-        title: Text(
-          "Mobile Authentication",
-          style:
-              Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 20),
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
+      body: SingleChildScrollView(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(
-              height: 50,
-            ),
-            Text(
-              "What's your",
-              style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                    fontSize: 35,
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-            Text(
-              "phone number?",
-              style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                    fontSize: 35,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w900,
-                  ),
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            TextField(
-              autofocus: true,
-              controller: _phoneNumberController,
-              inputFormatters: [
-                LengthLimitingTextInputFormatter(10),
-                FilteringTextInputFormatter.digitsOnly
-              ],
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.done,
-              decoration: InputDecoration(
-                hintText: "Phone number",
-                hintStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
-                      color: Colors.black.withOpacity(0.3),
-                    ),
-                enabledBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Colors.black.withOpacity(0.3), width: 1)),
+            Container(
+              height: 400,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage(Assets.imagesLoginbg),
+                  fit: BoxFit.cover,
+                ),
               ),
-              onChanged: (txt) {
-                if (txt.length == 10) {
-                  FocusManager.instance.primaryFocus?.unfocus();
-                }
-              },
             ),
-            const SizedBox(
-              height: 20,
-            ),
-            RichText(
-                text: TextSpan(children: [
-              TextSpan(
-                  text:
-                      "By tapping next you're creating an account and you agree to the ",
-                  style: Theme.of(context).textTheme.titleSmall!.copyWith()),
-              TextSpan(
-                recognizer: TapGestureRecognizer()..onTap = () {},
-                text: "Terms and condition ",
-                style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                      color: primaryColor,
-                      decoration: TextDecoration.underline,
+            Padding(
+              padding: AppConstants.screenPadding,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Welcome",
+                    style: theme.bodyLarge?.copyWith(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 40,
                     ),
+                  ),
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text:
+                              "Enter Your Mobile Number to Get Started with\n",
+                          style: theme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 11,
+                            color: Colors.black,
+                          ),
+                        ),
+                        TextSpan(
+                          text: "Zappy Rider App",
+                          style: theme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                            color: primaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  TextFormField(
+                    decoration: InputDecoration(
+                      hintText: "Enter Your Mobile Number",
+                      hintStyle: theme.bodyMedium?.copyWith(
+                        color: Colors.grey,
+                        fontSize: 16,
+                      ),
+                      labelText: "Mobile Number",
+                      contentPadding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 10),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide(color: Colors.black),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  CustomButton(
+                    onTap: () {
+                      Navigator.of(context)
+                          .push(getCustomRoute(child: OptVerificationScreen()));
+                    },
+                    title: "Send OTP",
+                    isImageButton: true,
+                  ),
+                ],
               ),
-              TextSpan(
-                  text: "and acknowledge ",
-                  style: Theme.of(context).textTheme.titleSmall!.copyWith()),
-              TextSpan(
-                recognizer: TapGestureRecognizer()..onTap = () {},
-                text: "Privacy Policy ",
-                style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                      color: primaryColor,
-                      decoration: TextDecoration.underline,
-                    ),
-              )
-            ]))
+            )
           ],
         ),
       ),
       bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-          child: SizedBox(
-            height: 50,
-            child: CustomButton(
-              radius: 6,
-              elevation: 0,
-              color: Colors.black,
-              onTap: () {
-                Navigator.push(
-                    context,
-                    getCustomRoute(
-                        child: OTPVerification(
-                      phone: _phoneNumberController.text,
-                    )));
-              },
-              child: Text(
-                'Next',
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                      fontSize: 14,
-                    ),
+        child: Text.rich(
+          textAlign: TextAlign.center,
+          TextSpan(
+            children: [
+              TextSpan(
+                text:
+                    "By providing my phone number, I hereby consent to and acknowledge\n",
+                style: theme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 11,
+                  color: Colors.black,
+                ),
               ),
-            ),
+              TextSpan(
+                text: "the ",
+                style: theme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 11,
+                  color: Colors.black,
+                ),
+              ),
+              TextSpan(
+                text: "Terms & Conditions",
+                style: theme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 11,
+                  color: primaryColor,
+                ),
+              ),
+              TextSpan(
+                text: " and",
+                style: theme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 11,
+                  color: Colors.black,
+                ),
+              ),
+              TextSpan(
+                text: " privacy Policy ",
+                style: theme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 11,
+                  color: primaryColor,
+                ),
+              ),
+              TextSpan(
+                text: "governing the use of the\n Mobile App.",
+                style: theme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 11,
+                  color: Colors.black,
+                ),
+              ),
+            ],
           ),
         ),
       ),

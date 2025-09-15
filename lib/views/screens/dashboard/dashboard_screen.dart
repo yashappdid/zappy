@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get_state_manager/get_state_manager.dart';
-
+import 'package:get/get.dart';
+import 'package:zappy_rider/views/screens/dashboard/home_screen/home_screen.dart';
+import 'package:zappy_rider/views/screens/dashboard/pickup_points/pick_up_screen.dart';
 import '../../../controllers/dashboard_controller.dart';
 import '../../../generated/assets.dart';
 import '../../../services/theme.dart';
@@ -16,66 +17,80 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: GetBuilder<DashBoardController>(
-        builder: (DashBoardController controller) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-            child: [][controller.dashPage],
-          );
-        },
-      ),
-      bottomNavigationBar: GetBuilder<DashBoardController>(
-        builder: (DashBoardController controller) {
-          return SafeArea(
-            child: Container(
-              padding: const EdgeInsets.all(5),
-              decoration: BoxDecoration(
-                color: backgroundLight,
-                border: Border(
-                  top: BorderSide(color: Colors.grey.shade200),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        final controller = Get.find<DashBoardController>();
+
+        if (didPop) return;
+
+        if (controller.dashPage != 0) {
+          controller.dashPage = 0;
+        } else {
+          Navigator.of(context).pop();
+        }
+      },
+      child: Scaffold(
+        body: GetBuilder<DashBoardController>(
+          builder: (DashBoardController controller) {
+            return [
+              HomeScreen(),
+              PickUpScreen(),
+            ][controller.dashPage];
+          },
+        ),
+        bottomNavigationBar: GetBuilder<DashBoardController>(
+          builder: (DashBoardController controller) {
+            return SafeArea(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                decoration: BoxDecoration(
+                  color: backgroundLight,
+                  border: Border(
+                    top: BorderSide(color: Colors.grey.shade200),
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    BottomNavigationItemWidget(
+                      onTap: () {
+                        controller.dashPage = 0;
+                      },
+                      title: 'Home',
+                      icon: Assets.svgsHome,
+                      isActive: controller.dashPage == 0 ? true : false,
+                    ),
+                    BottomNavigationItemWidget(
+                      onTap: () {
+                        controller.dashPage = 1;
+                      },
+                      title: 'Pick-up Points',
+                      icon: Assets.svgsPickuppoint,
+                      isActive: controller.dashPage == 1 ? true : false,
+                    ),
+                    BottomNavigationItemWidget(
+                      onTap: () {
+                        controller.dashPage = 2;
+                      },
+                      title: 'Trips',
+                      icon: Assets.svgsTrips,
+                      isActive: controller.dashPage == 2 ? true : false,
+                    ),
+                    BottomNavigationItemWidget(
+                      onTap: () {
+                        controller.dashPage = 3;
+                      },
+                      title: 'Reports',
+                      icon: Assets.svgsReport,
+                      isActive: controller.dashPage == 3 ? true : false,
+                    ),
+                  ],
                 ),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  BottomNavigationItemWidget(
-                    onTap: () {
-                      controller.dashPage = 0;
-                    },
-                    title: 'Home',
-                    icon: Assets.svgsHomeOutline,
-                    isActive: controller.dashPage == 0 ? true : false,
-                  ),
-                  BottomNavigationItemWidget(
-                    onTap: () {
-                      controller.dashPage = 1;
-                    },
-                    title: 'Projects',
-                    icon: Assets.svgsProjectsOutline,
-                    isActive: controller.dashPage == 0 ? true : false,
-                  ),
-                  BottomNavigationItemWidget(
-                    onTap: () {
-                      controller.dashPage = 2;
-                    },
-                    title: 'Favorites',
-                    icon: Assets.svgsHeartOutline,
-                    isActive: controller.dashPage == 0 ? true : false,
-                  ),
-                  BottomNavigationItemWidget(
-                    onTap: () {
-                      controller.dashPage = 3;
-                    },
-                    title: 'More',
-                    icon: Assets.svgsMoreOutline,
-                    isActive: controller.dashPage == 0 ? true : false,
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -112,15 +127,17 @@ class BottomNavigationItemWidget extends StatelessWidget {
               width: icon.contains('logout') ? 20 : 24,
               height: icon.contains('logout') ? 20 : 24,
               colorFilter: ColorFilter.mode(
-                  isActive ? primaryColor : Colors.black87, BlendMode.srcIn),
+                  isActive ? Color(0xff2563EB) : Color(0xff828181),
+                  BlendMode.srcIn),
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: 5),
             Text(
               title,
               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                     fontSize: 10,
                     fontWeight: FontWeight.w600,
-                    color: isActive ? primaryColor : const Color(0xFF393648),
+                    color:
+                        isActive ? Color(0xff2563EB) : const Color(0xff828181),
                   ),
             ),
           ],

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-@Deprecated("Do Not Use this Widget, instead use TextField from Flutter")
 class CustomTextField extends StatelessWidget {
   const CustomTextField({
     Key? key,
@@ -83,7 +82,8 @@ class CustomTextField extends StatelessWidget {
           hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
                 color: Theme.of(context).hintColor,
               ),
-          contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+          contentPadding:
+              const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
           filled: true,
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),

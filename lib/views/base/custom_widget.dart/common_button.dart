@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../generated/assets.dart';
+
 enum ButtonType { primary, secondary, tertiary }
 
 class CustomButton extends StatelessWidget {
@@ -18,7 +20,9 @@ class CustomButton extends StatelessWidget {
     this.elevation = 0,
     this.fontSize = 16,
     this.textStyle,
-  })  : assert(title == null || child == null, 'Cannot provide both a title and a child\n'),
+    this.isImageButton = false,
+  })  : assert(title == null || child == null,
+            'Cannot provide both a title and a child\n'),
         super(key: key);
 
   const CustomButton.tertiary({
@@ -34,8 +38,10 @@ class CustomButton extends StatelessWidget {
     this.radius = 6,
     this.elevation = 0,
     this.fontSize,
-    this.textStyle
-  })  : assert(title == null || child == null, 'Cannot provide both a title and a child\n'),
+    this.textStyle,
+    this.isImageButton = false,
+  })  : assert(title == null || child == null,
+            'Cannot provide both a title and a child\n'),
         super(key: key);
 
   ///Button Title text
@@ -70,11 +76,13 @@ class CustomButton extends StatelessWidget {
   final double? fontSize;
 
   final TextStyle? textStyle;
+  final bool isImageButton;
 
   @override
   Widget build(BuildContext context) {
     if (type == ButtonType.primary) {
       return MaterialButton(
+        padding: EdgeInsets.zero,
         onPressed: isLoading ? null : onTap,
         height: height,
         minWidth: 80,
@@ -88,29 +96,43 @@ class CustomButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radius),
         ),
-        child: Center(
-          child: Builder(
-            builder: (context) {
-              if (isLoading) {
-                return CircularProgressIndicator(
-                  color: color ?? Colors.white,
-                  strokeWidth: 2,
-                );
-              }
-
-              return child ??
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-                    child: Text(
-                      title!,
-                      textAlign: TextAlign.center,
-                      style: textStyle ?? GoogleFonts.montserrat(
-                        color: Colors.white,
-                        fontSize: fontSize,
-                      ),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            image: !isImageButton
+                ? null
+                : DecorationImage(
+                    image: AssetImage(
+                      Assets.imagesButton,
                     ),
+                    fit: BoxFit.cover),
+          ),
+          child: Center(
+            child: Builder(
+              builder: (context) {
+                if (isLoading) {
+                  return CircularProgressIndicator(
+                    color: color ?? Colors.white,
+                    strokeWidth: 2,
                   );
-            },
+                }
+
+                return child ??
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 5, vertical: 10),
+                      child: Text(
+                        title!,
+                        textAlign: TextAlign.center,
+                        style: textStyle ??
+                            GoogleFonts.montserrat(
+                              color: Colors.white,
+                              fontSize: fontSize,
+                            ),
+                      ),
+                    );
+              },
+            ),
           ),
         ),
       );
@@ -142,14 +164,16 @@ class CustomButton extends StatelessWidget {
 
               return child ??
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
                     child: Text(
                       title!,
                       textAlign: TextAlign.center,
-                      style: textStyle ?? GoogleFonts.montserrat(
-                        color: Theme.of(context).primaryColor,
-                        fontSize: fontSize,
-                      ),
+                      style: textStyle ??
+                          GoogleFonts.montserrat(
+                            color: Theme.of(context).primaryColor,
+                            fontSize: fontSize,
+                          ),
                     ),
                   );
             },
@@ -175,9 +199,10 @@ class CustomButton extends StatelessWidget {
               child: Text(
                 title!,
                 textAlign: TextAlign.center,
-                style: textStyle ?? Theme.of(context).textTheme.labelLarge!.copyWith(
-                      fontSize: fontSize,
-                    ),
+                style: textStyle ??
+                    Theme.of(context).textTheme.labelLarge!.copyWith(
+                          fontSize: fontSize,
+                        ),
               ),
             );
           },

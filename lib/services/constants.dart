@@ -40,4 +40,19 @@ class AppConstants {
   static const double verticalPadding = 12;
   static const EdgeInsets screenPadding =
       EdgeInsets.symmetric(horizontal: 16, vertical: 14);
+
+  static Widget appBar = Container(
+    height: double.infinity,
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: <Color>[
+          Color(0xffFDD228),
+          Color(0xFFF5F0EB),
+          Color(0xFFFFFFFF),
+        ],
+      ),
+    ),
+  );
 }

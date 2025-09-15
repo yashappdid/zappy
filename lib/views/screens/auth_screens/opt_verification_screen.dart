@@ -1,167 +1,121 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:pinput/pinput.dart';
+import 'package:zappy_rider/generated/assets.dart';
+import 'package:zappy_rider/services/constants.dart';
+import 'package:zappy_rider/services/route_helper.dart';
+import 'package:zappy_rider/services/theme.dart';
+import 'package:zappy_rider/views/base/custom_widget.dart/common_button.dart';
+import 'package:zappy_rider/views/base/custom_widget.dart/custom_image.dart';
+import 'package:zappy_rider/views/screens/dashboard/dashboard_screen.dart';
 
-import '../../../services/theme.dart';
-import '../../base/custom_widget.dart/common_button.dart';
-import '../../base/custom_widget.dart/custom_image.dart';
-
-class OTPVerification extends StatefulWidget {
-  final String phone;
-  const OTPVerification({super.key, required this.phone});
-
-  @override
-  State<OTPVerification> createState() => _OTPVerificationState();
-}
-
-class _OTPVerificationState extends State<OTPVerification> {
-  final TextEditingController _pinController = TextEditingController();
-
-  @override
-  void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      // Get.find<AuthController>().generatedOtp(phone: widget.phone);
-    });
-    super.initState();
-  }
+class OptVerificationScreen extends StatelessWidget {
+  const OptVerificationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+
     return Scaffold(
-      appBar: AppBar(
-        leading: const BackButton(color: Colors.black),
-        backgroundColor: Colors.white,
-      ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
+      body: Stack(
         children: [
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 30),
-            child: Center(child: CustomImage(path: 'Assets.imagesMessage')),
-          ),
-          Text(
-            "Verify Your Code",
-            style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 30,
-                  color: Colors.black,
+          Padding(
+            padding: AppConstants.screenPadding,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Almost There!",
+                  style: theme.bodyLarge?.copyWith(
+                    color: Colors.black,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 32,
+                  ),
                 ),
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          Text(
-            "We have sent the verification to +91 9876543210",
-            style: Theme.of(context).textTheme.titleSmall!.copyWith(),
-          ),
-          Text(
-            "Change Phone Number?",
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall!
-                .copyWith(color: primaryColor),
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          Pinput(
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(6),
-              FilteringTextInputFormatter.digitsOnly
-            ],
-            keyboardType: TextInputType.number,
-            textInputAction: TextInputAction.done,
-            controller: _pinController,
-            length: 6,
-            defaultPinTheme: PinTheme(
-              width: 45,
-              height: 55,
-              textStyle: TextStyle(
-                fontSize: 20,
-                color: Colors.black.withOpacity(0.3),
-              ),
-              decoration: BoxDecoration(
-                color: Colors.transparent,
-                border: Border.all(
-                  color: Colors.black.withOpacity(0.3),
-                  width: 1,
+                SizedBox(height: 30),
+                Text(
+                  textAlign: TextAlign.center,
+                  "We’ve sent a OTP to your phone Number\n +91 8876543210 . Type it in to proceed",
+                  style: theme.bodyLarge?.copyWith(
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
                 ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            focusedPinTheme: PinTheme(
-              width: 45,
-              height: 55,
-              textStyle: const TextStyle(
-                fontSize: 20,
-                color: Colors.black,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.transparent,
-                border: Border.all(
-                  color: Colors.black,
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            submittedPinTheme: PinTheme(
-              width: 45,
-              height: 55,
-              textStyle: const TextStyle(
-                fontSize: 20,
-                color: Colors.black,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.transparent,
-                border: Border.all(
-                  color: Colors.black,
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            onChanged: (value) {},
-          ),
-          const SizedBox(height: 60),
-          const Text("Didn’t you received any code?"),
-          const Text("Resend a new code.",
-              style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold))
-        ],
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-          child: SizedBox(
-            height: 50,
-            child: CustomButton(
-              radius: 6,
-              elevation: 0,
-              color: Colors.black,
-              onTap: () {
-                // Get.find<AuthController>().verifyOtp(phone: widget.phone, otp: _pinController.text).then((value) {
-                //   if (value.isSuccess) {
-                //     if (value.data['new']) {
-                //       Navigator.pushAndRemoveUntil(context, getCustomRoute(child: const SignUpScreen()), (route) => false);
-                //     } else {
-                //       // Todo: Get Profile...
-                //       Navigator.pushAndRemoveUntil(context, getCustomRoute(child: const DashboardScreen()), (route) => false);
-                //     }
-                //   }
-                // });
-              },
-              child: Text(
-                'Next',
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                SizedBox(height: 30),
+                Pinput(
+                  defaultPinTheme: PinTheme(
+                    width: 60,
+                    height: 60,
+                    textStyle: theme.bodyMedium?.copyWith(
+                      fontSize: 20,
+                      color: Colors.black,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                      fontSize: 14,
                     ),
-              ),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: Color(0xff646464),
+                        width: .5,
+                      ),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                  ),
+                  enableInteractiveSelection: true,
+                  hapticFeedbackType: HapticFeedbackType.lightImpact,
+                  length: 4,
+                  separatorBuilder: (index) => const SizedBox(width: 8),
+                  cursor: Center(
+                    child: Container(
+                      width: 1,
+                      height: 22,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 30),
+                Text.rich(
+                  textAlign: TextAlign.center,
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: "Didn’t receive it?",
+                        style: theme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 11,
+                          color: Colors.black,
+                        ),
+                      ),
+                      TextSpan(
+                        text: " Resend OTP",
+                        style: theme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 11,
+                          color: primaryColor,
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                SizedBox(height: 30),
+                CustomButton(
+                  onTap: () {
+                    Navigator.of(context)
+                        .push(getCustomRoute(child: DashboardScreen()));
+                  },
+                  title: "Verify",
+                  isImageButton: true,
+                )
+              ],
             ),
           ),
-        ),
+          Positioned(
+            top: 80,
+            right: 0,
+            child: CustomImage(
+              path: Assets.imagesLines,
+              width: MediaQuery.of(context).size.width / 2,
+            ),
+          )
+        ],
       ),
     );
   }

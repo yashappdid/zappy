@@ -10,9 +10,17 @@ class Assets {
   /// assets/images/appLogo.png
   static const String imagesAppLogo = "assets/images/appLogo.png";
 
+  /// Assets for imagesButton
+  /// assets/images/button.png
+  static const String imagesButton = "assets/images/button.png";
+
   /// Assets for imagesDeliveries
   /// assets/images/deliveries.png
   static const String imagesDeliveries = "assets/images/deliveries.png";
+
+  /// Assets for imagesDrawer
+  /// assets/images/drawer.png
+  static const String imagesDrawer = "assets/images/drawer.png";
 
   /// Assets for imagesEarn
   /// assets/images/earn.png
@@ -22,6 +30,18 @@ class Assets {
   /// assets/images/exclaim.png
   static const String imagesExclaim = "assets/images/exclaim.png";
 
+  /// Assets for imagesHome
+  /// assets/images/home.png
+  static const String imagesHome = "assets/images/home.png";
+
+  /// Assets for imagesLines
+  /// assets/images/lines.png
+  static const String imagesLines = "assets/images/lines.png";
+
+  /// Assets for imagesLoginbg
+  /// assets/images/loginbg.png
+  static const String imagesLoginbg = "assets/images/loginbg.png";
+
   /// Assets for imagesLogo
   /// assets/images/logo.png
   static const String imagesLogo = "assets/images/logo.png";
@@ -29,6 +49,26 @@ class Assets {
   /// Assets for imagesOnboarding
   /// assets/images/onboarding.png
   static const String imagesOnboarding = "assets/images/onboarding.png";
+
+  /// Assets for imagesOnboarding1
+  /// assets/images/onboarding1.png
+  static const String imagesOnboarding1 = "assets/images/onboarding1.png";
+
+  /// Assets for imagesOnboarding2
+  /// assets/images/onboarding2.png
+  static const String imagesOnboarding2 = "assets/images/onboarding2.png";
+
+  /// Assets for imagesOnboarding3
+  /// assets/images/onboarding3.png
+  static const String imagesOnboarding3 = "assets/images/onboarding3.png";
+
+  /// Assets for imagesOtpbg
+  /// assets/images/otpbg.png
+  static const String imagesOtpbg = "assets/images/otpbg.png";
+
+  /// Assets for imagesPickUp
+  /// assets/images/pick-up.png
+  static const String imagesPickUp = "assets/images/pick-up.png";
 
   /// Assets for imagesPlaceholder
   /// assets/images/placeholder.jpg
@@ -38,9 +78,29 @@ class Assets {
   /// assets/images/relief-logo.png
   static const String imagesReliefLogo = "assets/images/relief-logo.png";
 
+  /// Assets for imagesReport
+  /// assets/images/report.png
+  static const String imagesReport = "assets/images/report.png";
+
   /// Assets for imagesShimmer
   /// assets/images/shimmer.gif
   static const String imagesShimmer = "assets/images/shimmer.gif";
+
+  /// Assets for imagesSquare
+  /// assets/images/square.png
+  static const String imagesSquare = "assets/images/square.png";
+
+  /// Assets for imagesTips
+  /// assets/images/tips.png
+  static const String imagesTips = "assets/images/tips.png";
+
+  /// Assets for imagesZaika
+  /// assets/images/zaika.png
+  static const String imagesZaika = "assets/images/zaika.png";
+
+  /// Assets for svgsDrawer
+  /// assets/svgs/drawer.svg
+  static const String svgsDrawer = "assets/svgs/drawer.svg";
 
   /// Assets for svgsHeartFilled
   /// assets/svgs/heart_filled.svg
@@ -49,6 +109,10 @@ class Assets {
   /// Assets for svgsHeartOutline
   /// assets/svgs/heart_outline.svg
   static const String svgsHeartOutline = "assets/svgs/heart_outline.svg";
+
+  /// Assets for svgsHome
+  /// assets/svgs/home.svg
+  static const String svgsHome = "assets/svgs/home.svg";
 
   /// Assets for svgsHomeFilled
   /// assets/svgs/home_filled.svg
@@ -62,6 +126,10 @@ class Assets {
   /// assets/svgs/more_outline.svg
   static const String svgsMoreOutline = "assets/svgs/more_outline.svg";
 
+  /// Assets for svgsPickuppoint
+  /// assets/svgs/pickuppoint.svg
+  static const String svgsPickuppoint = "assets/svgs/pickuppoint.svg";
+
   /// Assets for svgsProjectsFilled
   /// assets/svgs/projects_filled.svg
   static const String svgsProjectsFilled = "assets/svgs/projects_filled.svg";
@@ -69,5 +137,13 @@ class Assets {
   /// Assets for svgsProjectsOutline
   /// assets/svgs/projects_outline.svg
   static const String svgsProjectsOutline = "assets/svgs/projects_outline.svg";
+
+  /// Assets for svgsReport
+  /// assets/svgs/report.svg
+  static const String svgsReport = "assets/svgs/report.svg";
+
+  /// Assets for svgsTrips
+  /// assets/svgs/trips.svg
+  static const String svgsTrips = "assets/svgs/trips.svg";
 }
 

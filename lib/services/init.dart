@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:get/instance_manager.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zappy_rider/controllers/dashboard_controller.dart';
 
 import '../controllers/auth_controller.dart';
 
@@ -45,6 +46,8 @@ class Init {
       //--------Controllers-----------
       Get.lazyPut(() => PermissionController());
       Get.lazyPut(() => AuthController(authRepo: Get.find()));
+      Get.lazyPut(() => DashBoardController());
+
       Get.lazyPut(() => OneSingleController());
     } catch (e) {
       log('---- ${e.toString()} ----', name: "ERROR AT initialize()");
