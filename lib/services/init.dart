@@ -6,6 +6,7 @@ import 'package:get/instance_manager.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zappy_rider/controllers/dashboard_controller.dart';
+import 'package:zappy_rider/controllers/otp_autofill_controller.dart';
 
 import '../controllers/auth_controller.dart';
 
@@ -47,8 +48,8 @@ class Init {
       Get.lazyPut(() => PermissionController());
       Get.lazyPut(() => AuthController(authRepo: Get.find()));
       Get.lazyPut(() => DashBoardController());
-
       Get.lazyPut(() => OneSingleController());
+      Get.lazyPut(() => OTPAutofillController());
     } catch (e) {
       log('---- ${e.toString()} ----', name: "ERROR AT initialize()");
     }

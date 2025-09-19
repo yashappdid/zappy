@@ -14,7 +14,7 @@ class CustomButton extends StatelessWidget {
     required this.onTap,
     this.disabledColor,
     this.color,
-    this.height = 45,
+    this.height = 40,
     this.isLoading = false,
     this.radius = 6,
     this.elevation = 0,
@@ -26,7 +26,7 @@ class CustomButton extends StatelessWidget {
         super(key: key);
 
   const CustomButton.tertiary({
-    Key? key,
+    super.key,
     this.title,
     this.child,
     this.type = ButtonType.tertiary,
@@ -40,9 +40,8 @@ class CustomButton extends StatelessWidget {
     this.fontSize,
     this.textStyle,
     this.isImageButton = false,
-  })  : assert(title == null || child == null,
-            'Cannot provide both a title and a child\n'),
-        super(key: key);
+  }) : assert(title == null || child == null,
+            'Cannot provide both a title and a child\n');
 
   ///Button Title text
   final String? title;
@@ -98,14 +97,15 @@ class CustomButton extends StatelessWidget {
         ),
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(2),
             image: !isImageButton
                 ? null
                 : DecorationImage(
                     image: AssetImage(
                       Assets.imagesButton,
                     ),
-                    fit: BoxFit.cover),
+                    fit: BoxFit.cover,
+                  ),
           ),
           child: Center(
             child: Builder(

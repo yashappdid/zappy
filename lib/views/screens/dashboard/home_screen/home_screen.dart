@@ -1,10 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:slider_button/slider_button.dart';
 import 'package:zappy_rider/services/constants.dart';
+import 'package:zappy_rider/services/route_helper.dart';
 import 'package:zappy_rider/services/theme.dart';
 import 'package:zappy_rider/views/base/custom_widget.dart/custom_image.dart';
 import 'package:zappy_rider/views/screens/dashboard/home_screen/components/pickup_items.dart';
+import 'package:zappy_rider/views/screens/drawer_screens/drawer_screens.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -13,13 +15,17 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
     return Scaffold(
-      drawer: Drawer(),
       key: scaffoldKey,
       appBar: AppBar(
         flexibleSpace: AppConstants.appBar,
         leading: GestureDetector(
           onTap: () {
-            scaffoldKey.currentState?.openDrawer();
+            Navigator.of(context).push(
+              getCustomRoute(
+                child: DrawerScreens(),
+                type: PageTransitionType.leftToRight,
+              ),
+            );
           },
           child: CustomImage(path: Assets.imagesDrawer),
         ),

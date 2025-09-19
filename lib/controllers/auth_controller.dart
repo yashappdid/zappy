@@ -1,150 +1,127 @@
+import 'dart:developer';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_disposable.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:zappy_rider/data/api/api_checker.dart';
 
+import '../data/models/response/response_model.dart';
 import '../data/models/response/user_model.dart';
 import '../data/repositories/auth_repo.dart';
+import '../services/constants.dart';
 
 class AuthController extends GetxController implements GetxService {
   final AuthRepo authRepo;
 
   AuthController({required this.authRepo});
-
   bool _isLoading = false;
   bool _acceptTerms = true;
-
   UserModel? _userModel;
-
   UserModel? get userModel => _userModel;
-
   bool get isLoading => _isLoading;
-
   bool get acceptTerms => _acceptTerms;
 
-  // Future<ResponseModel> generatedOtp({required String phone}) async {
-  //   log('----------- generatedOtp Called ----------');
-  //
-  //   ResponseModel responseModel;
-  //   _isLoading = true;
-  //   update();
-  //
-  //   try {
-  //     Response response = await authRepo.generateOtp(phone: phone);
-  //     if ((response.data as Map).containsKey('errors')) {
-  //       Fluttertoast.showToast(msg: '${response.data['message']}', toastLength: Toast.LENGTH_LONG);
-  //       responseModel = ResponseModel(false, response.statusMessage ?? '', response.data['errors']);
-  //     } else if (response.statusCode == 200 && response.data['success']) {
-  //       responseModel = ResponseModel(true, response.statusMessage ?? '', response.data['message']);
-  //       Fluttertoast.showToast(msg: '${response.data['message']}', toastLength: Toast.LENGTH_LONG);
-  //     } else {
-  //       responseModel = ResponseModel(false, response.statusMessage ?? '', response.data['errors']);
-  //     }
-  //   } catch (e) {
-  //     responseModel = ResponseModel(false, "CATCH");
-  //     log('++++++++++++++ ${e.toString()} +++++++++++++++++++++++++', name: "ERROR AT generatedOtp()");
-  //   }
-  //
-  //   _isLoading = false;
-  //   update();
-  //   return responseModel;
-  // }
-  //
-  // Future<ResponseModel> verifyOtp({required String phone, required String otp}) async {
-  //   log('----------- verifyOtp Called ----------');
-  //
-  //   ResponseModel responseModel;
-  //   _isLoading = true;
-  //   update();
-  //
-  //   try {
-  //     Response response = await authRepo.verifyOtp(phone: phone, otp: otp);
-  //     if ((response.data as Map).containsKey('errors')) {
-  //       Fluttertoast.showToast(msg: '${response.data['message']}', toastLength: Toast.LENGTH_LONG);
-  //       responseModel = ResponseModel(false, response.statusMessage ?? '', response.data['errors']);
-  //     } else if (response.statusCode == 200 && response.data['success']) {
-  //       if (response.data['otp_verified']) {
-  //         responseModel = ResponseModel(true, response.statusMessage ?? '');
-  //         setUserToken(id: response.data['token']);
-  //         Fluttertoast.showToast(msg: 'Otp Verified', toastLength: Toast.LENGTH_LONG);
-  //       } else {
-  //         responseModel = ResponseModel(true, response.statusMessage ?? '');
-  //         Fluttertoast.showToast(msg: 'Incorrect Otp', toastLength: Toast.LENGTH_LONG);
-  //       }
-  //     } else {
-  //       Fluttertoast.showToast(msg: 'Something Went Wrong', toastLength: Toast.LENGTH_LONG);
-  //       responseModel = ResponseModel(false, response.statusMessage ?? '', response.data['errors']);
-  //     }
-  //   } catch (e) {
-  //     responseModel = ResponseModel(false, "CATCH");
-  //     log('++++++++++++++ ${e.toString()} +++++++++++++++++++++++++', name: "ERROR AT verifyOtp()");
-  //   }
-  //
-  //   _isLoading = false;
-  //   update();
-  //   return responseModel;
-  // }
-  //
-  // Future<ResponseModel> logoutUser() async {
-  //   log('----------------- logoutUser Called ----------------');
-  //
-  //   ResponseModel responseModel;
-  //
-  //   try {
-  //     Response response = await authRepo.logoutUser();
-  //
-  //     if (response.statusCode == 200) {
-  //       if (response.data['success'] == true && response.data['message'] != null) {
-  //         clearSharedData();
-  //         Navigator.pushAndRemoveUntil(navigatorKey.currentContext!, getCustomRoute(child: const LoginScreen()), (route) => false);
-  //         responseModel = ResponseModel(true, response.statusMessage ?? '');
-  //         Fluttertoast.showToast(msg: response.data['message']);
-  //       } else {
-  //         responseModel = ResponseModel(false, response.statusMessage ?? '');
-  //       }
-  //     } else {
-  //       responseModel = ResponseModel(false, response.statusMessage ?? '');
-  //     }
-  //   } catch (e) {
-  //     responseModel = ResponseModel(false, "CATCH");
-  //     log('++++++++++++++ ${e.toString()} +++++++++++++++++++++++++', name: "ERROR AT logoutUser()");
-  //   }
-  //
-  //   return responseModel;
-  // }
-  //
-  // Future<ResponseModel> getUserProfileData() async {
-  //   log('----------- getUserProfileData Called ----------');
-  //
-  //   ResponseModel responseModel;
-  //   _isLoading = true;
-  //   update();
-  //
-  //   try {
-  //     Response response = await authRepo.getUser();
-  //     if (response.statusCode == 200) {
-  //       log(response.data.toString(), name: 'ResponseDATA');
-  //       if (response.data['success'] == true && response.data['data'] != null) {
-  //         _userModel = UserModel.fromJson(response.data['data']);
-  //         log(response.statusMessage!, name: "UserModel");
-  //         authRepo.saveUserId('${_userModel!.id}');
-  //         setGloabalViewStatus(status: _userModel?.isManager ?? false);
-  //         responseModel = ResponseModel(true, '${response.statusMessage}');
-  //       } else {
-  //         responseModel = ResponseModel(false, response.statusMessage ?? '');
-  //       }
-  //     } else {
-  //       ApiChecker.checkApi(response);
-  //       responseModel = ResponseModel(false, "${response.statusMessage}");
-  //     }
-  //   } catch (e) {
-  //     log('---- ${e.toString()} ----', name: "ERROR AT getUserProfileData()");
-  //     responseModel = ResponseModel(false, "$e");
-  //   }
-  //
-  //   _isLoading = false;
-  //   update();
-  //   return responseModel;
-  // }
+  ///-------------Login-------------------
+  TextEditingController numberController = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
+  FocusNode get focusNode => _focusNode;
+  void listenFocusNode() {
+    _focusNode.requestFocus();
+    numberController.addListener(() {
+      if (numberController.text.length == 10) {
+        _focusNode.unfocus();
+      }
+    });
+  }
 
+  void disposeController() {
+    numberController.dispose();
+    _focusNode.dispose();
+  }
+
+  Future<ResponseModel> login({required Map<String, dynamic> data}) async {
+    ResponseModel responseModel;
+    _isLoading = true;
+    update();
+    log("response.body.toString()${AppConstants.baseUrl}${AppConstants.loginUri}",
+        name: "login");
+    try {
+      Response response = await authRepo.login(data: data);
+      if (response.statusCode == 200 && response.body['success']) {
+        responseModel =
+            ResponseModel(true, '${response.body['message']}', response.body);
+      } else {
+        responseModel = ResponseModel(false, response.statusText!);
+      }
+    } catch (e) {
+      responseModel = ResponseModel(false, "CATCH");
+      log('++++++++++++++++++++++++++++++++++++++++++++ ${e.toString()} +++++++++++++++++++++++++++++++++++++++++++++',
+          name: "ERROR AT login()");
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  ///-------------OTP Verification------------------
+  Future<ResponseModel> verifyOTP(Map<String, dynamic> data) async {
+    ResponseModel responseModel;
+    _isLoading = true;
+    update();
+    try {
+      Response response = await authRepo.otpVerification(data: data);
+      if (response.statusCode == 200) {
+        if (response.body['success'] == true &&
+            response.body['otp_verified'] == true &&
+            response.body['token'] != null) {
+          setUserToken(id: response.body['token']);
+          responseModel = ResponseModel(
+              true, '${response.body['message']}', response.body['data']);
+        } else {
+          responseModel = ResponseModel(
+              false, '${response.body['message']}', response.body);
+        }
+      } else {
+        responseModel = ResponseModel(false, response.body['message']);
+      }
+    } catch (e) {
+      responseModel = ResponseModel(false, "CATCH");
+      log('++++++++++++++++++++++++++++++++++++++++++++ ${e.toString()} +++++++++++++++++++++++++++++++++++++++++++++',
+          name: "ERROR AT verifyOTP()");
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  ///---------------------get user profile-------------------------
+  Future<ResponseModel> getUserProfileData() async {
+    ResponseModel responseModel;
+    _isLoading = true;
+    update();
+    try {
+      Response response = await authRepo.getUserData();
+      if (response.statusCode == 200 && response.body['success']) {
+        log(response.bodyString.toString(), name: "UserModel");
+        _userModel =
+            UserModel.fromJson(response.body['data'] as Map<String, dynamic>);
+
+        responseModel = ResponseModel(true, 'success');
+      } else {
+        ApiChecker.checkApi(response);
+        responseModel = ResponseModel(false, "${response.statusText}");
+      }
+    } catch (e) {
+      log('---- ${e.toString()} ----', name: "ERROR AT getUserProfileData()");
+      responseModel = ResponseModel(false, "$e");
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  ///------------------------others-------------------------------------
   void toggleTerms() {
     _acceptTerms = !_acceptTerms;
     update();

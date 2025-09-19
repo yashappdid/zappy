@@ -122,6 +122,26 @@ class Assets {
   /// assets/svgs/home_outline.svg
   static const String svgsHomeOutline = "assets/svgs/home_outline.svg";
 
+  /// Assets for svgsIcSharpContactSupport
+  /// assets/svgs/ic_sharp-contact-support.svg
+  static const String svgsIcSharpContactSupport = "assets/svgs/ic_sharp-contact-support.svg";
+
+  /// Assets for svgsIcSharpPrivacyTip
+  /// assets/svgs/ic_sharp-privacy-tip.svg
+  static const String svgsIcSharpPrivacyTip = "assets/svgs/ic_sharp-privacy-tip.svg";
+
+  /// Assets for svgsIxAboutFilled
+  /// assets/svgs/ix_about-filled.svg
+  static const String svgsIxAboutFilled = "assets/svgs/ix_about-filled.svg";
+
+  /// Assets for svgsMajesticonsLogout
+  /// assets/svgs/majesticons_logout.svg
+  static const String svgsMajesticonsLogout = "assets/svgs/majesticons_logout.svg";
+
+  /// Assets for svgsMingcuteNotificationFill
+  /// assets/svgs/mingcute_notification-fill.svg
+  static const String svgsMingcuteNotificationFill = "assets/svgs/mingcute_notification-fill.svg";
+
   /// Assets for svgsMoreOutline
   /// assets/svgs/more_outline.svg
   static const String svgsMoreOutline = "assets/svgs/more_outline.svg";
@@ -141,6 +161,10 @@ class Assets {
   /// Assets for svgsReport
   /// assets/svgs/report.svg
   static const String svgsReport = "assets/svgs/report.svg";
+
+  /// Assets for svgsTeenyiconsIdSolid
+  /// assets/svgs/teenyicons_id-solid.svg
+  static const String svgsTeenyiconsIdSolid = "assets/svgs/teenyicons_id-solid.svg";
 
   /// Assets for svgsTrips
   /// assets/svgs/trips.svg

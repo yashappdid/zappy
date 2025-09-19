@@ -1,13 +1,45 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
+import 'package:page_transition/page_transition.dart';
+import 'package:zappy_rider/controllers/auth_controller.dart';
 import 'package:zappy_rider/generated/assets.dart';
+import 'package:zappy_rider/main.dart';
 import 'package:zappy_rider/services/constants.dart';
-import 'package:zappy_rider/services/route_helper.dart';
+import 'package:zappy_rider/services/extensions.dart';
 import 'package:zappy_rider/services/theme.dart';
 import 'package:zappy_rider/views/base/custom_widget.dart/common_button.dart';
-import 'package:zappy_rider/views/screens/auth_screens/opt_verification_screen.dart';
+import 'package:zappy_rider/views/screens/auth_screens/otp_verification_screen.dart';
 
-class LoginScreen extends StatelessWidget {
+import '../../../controllers/otp_autofill_controller.dart';
+import '../../../services/route_helper.dart';
+
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final _formKey = GlobalKey<FormState>();
+  @override
+  void initState() {
+    super.initState();
+    final authCtrl = Get.find<AuthController>();
+    authCtrl.listenFocusNode();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    final authCtrl = Get.find<AuthController>();
+    authCtrl.disposeController();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,70 +61,118 @@ class LoginScreen extends StatelessWidget {
             ),
             Padding(
               padding: AppConstants.screenPadding,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Welcome",
-                    style: theme.bodyLarge?.copyWith(
-                      color: Colors.black,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 40,
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Welcome",
+                      style: theme.bodyLarge?.copyWith(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 40,
+                      ),
                     ),
-                  ),
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text:
-                              "Enter Your Mobile Number to Get Started with\n",
-                          style: theme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 11,
-                            color: Colors.black,
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text:
+                                "Enter Your Mobile Number to Get Started with\n",
+                            style: theme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 11,
+                              color: Colors.black,
+                            ),
                           ),
-                        ),
-                        TextSpan(
-                          text: "Zappy Rider App",
-                          style: theme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16,
-                            color: primaryColor,
+                          TextSpan(
+                            text: "Zappy Rider App",
+                            style: theme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: primaryColor,
+                            ),
                           ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 20),
+                    TextFormField(
+                      focusNode: Get.find<AuthController>().focusNode,
+                      controller: Get.find<AuthController>().numberController,
+                      keyboardType: Platform.isIOS
+                          ? const TextInputType.numberWithOptions(
+                              signed: true, decimal: true)
+                          : TextInputType.number,
+                      decoration: InputDecoration(
+                        hintText: "Enter Your Mobile Number",
+                        hintStyle: theme.bodyMedium?.copyWith(
+                          color: Colors.grey,
+                          fontSize: 16,
                         ),
+                        labelText: "Mobile Number",
+                        contentPadding: const EdgeInsets.symmetric(
+                            vertical: 10, horizontal: 10),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
+                      ),
+                      validator: (val) {
+                        if (val.isNotValid) {
+                          return 'Enter Mobile Number';
+                        } else if (val?.length != 10) {
+                          return 'Enter 10 Digit Mobile Number';
+                        }
+                        return null;
+                      },
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(10),
                       ],
                     ),
-                  ),
-                  SizedBox(height: 20),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      hintText: "Enter Your Mobile Number",
-                      hintStyle: theme.bodyMedium?.copyWith(
-                        color: Colors.grey,
-                        fontSize: 16,
-                      ),
-                      labelText: "Mobile Number",
-                      contentPadding: const EdgeInsets.symmetric(
-                          vertical: 10, horizontal: 10),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: Colors.black),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 20),
-                  CustomButton(
-                    onTap: () {
-                      Navigator.of(context)
-                          .push(getCustomRoute(child: OptVerificationScreen()));
-                    },
-                    title: "Send OTP",
-                    isImageButton: true,
-                  ),
-                ],
+                    SizedBox(height: 20),
+                    GetBuilder<AuthController>(builder: (authCtrl) {
+                      return CustomButton(
+                        onTap: () async {
+                          Map<String, dynamic> data = {
+                            'phone': authCtrl.numberController.text,
+                            'app_signature':
+                                await Get.find<OTPAutofillController>()
+                                    .getAppSignature(),
+                          };
+                          log('$data');
+
+                          // ignore: use_build_context_synchronously
+                          Navigator.of(context).push(
+                              getCustomRoute(child: OtpVerificationScreen()));
+                          return;
+                          if (_formKey.currentState!.validate()) {
+                            authCtrl.login(data: data).then((value) {
+                              if (value.isSuccess) {
+                                Navigator.push(
+                                  navigatorKey.currentContext!,
+                                  getCustomRoute(
+                                    child: const OtpVerificationScreen(),
+                                    type: PageTransitionType.rightToLeft,
+                                  ),
+                                );
+                              } else {
+                                Fluttertoast.showToast(msg: value.message);
+                              }
+                            });
+                          }
+                        },
+                        title: "Send OTP",
+                        isImageButton: true,
+                      );
+                    }),
+                  ],
+                ),
               ),
             )
           ],
