@@ -15,7 +15,6 @@ import 'package:zappy_rider/services/constants.dart';
 import 'package:zappy_rider/services/route_helper.dart';
 import 'package:zappy_rider/views/base/custom_widget.dart/common_button.dart';
 import 'package:zappy_rider/views/base/custom_widget.dart/custom_image.dart';
-import 'package:zappy_rider/views/screens/auth_screens/signup_screen.dart';
 import 'package:zappy_rider/views/screens/dashboard/dashboard_screen.dart';
 
 import 'components/resend_otp_widget.dart';
@@ -203,22 +202,8 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
       await authCtrl.verifyOTP(data).then((value) {
         if (value.isSuccess) {
           authCtrl.getUserProfileData();
-          log(value.message);
-          if (value.message == 'new') {
-            Navigator.pushAndRemoveUntil(
-              navigatorKey.currentContext!,
-              getCustomRoute(child: const SignUpScreen()),
-              (route) => false,
-            );
-            return;
-          }
-          if (value.message == 'old') {
-            Navigator.of(navigatorKey.currentContext!).pushAndRemoveUntil(
-                getCustomRoute(child: const DashboardScreen()),
-                (route) => false);
-
-            return;
-          }
+          Navigator.of(navigatorKey.currentContext!).pushAndRemoveUntil(
+              getCustomRoute(child: const DashboardScreen()), (route) => false);
         } else {
           Fluttertoast.showToast(msg: value.message);
         }

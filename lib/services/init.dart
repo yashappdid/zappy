@@ -5,8 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:get/instance_manager.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zappy_rider/controllers/basic_controller.dart';
 import 'package:zappy_rider/controllers/dashboard_controller.dart';
 import 'package:zappy_rider/controllers/otp_autofill_controller.dart';
+import 'package:zappy_rider/data/repositories/dashboard_repo.dart';
 
 import '../controllers/auth_controller.dart';
 
@@ -43,13 +45,15 @@ class Init {
       Get.lazyPut(
           () => AuthRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
       Get.lazyPut(() => BasicRepo(apiClient: Get.find()));
+      Get.lazyPut(() => DashboardRepo(apiClient: Get.find()));
 
       //--------Controllers-----------
       Get.lazyPut(() => PermissionController());
       Get.lazyPut(() => AuthController(authRepo: Get.find()));
-      Get.lazyPut(() => DashBoardController());
+      Get.lazyPut(() => DashBoardController(dashboardRepo: Get.find()));
       Get.lazyPut(() => OneSingleController());
       Get.lazyPut(() => OTPAutofillController());
+      Get.lazyPut(() => BasicController(basicRepo: Get.find()));
     } catch (e) {
       log('---- ${e.toString()} ----', name: "ERROR AT initialize()");
     }

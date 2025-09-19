@@ -7,24 +7,28 @@ String getStringFromList(List<dynamic>? data) {
 }
 
 class AppConstants {
-  static bool isProduction = true;
+  static bool isProduction = false;
   String get getBaseUrl => baseUrl;
 
   set setBaseUrl(String url) => baseUrl = url;
   static const String liveUrl = 'https://admin.app.in/';
-  static const String localUrl = 'http://192.168.1.11:8000/';
+  static const String localUrl = 'http://192.168.1.17:8009/';
   static String baseUrl = (kReleaseMode || isProduction) ? liveUrl : localUrl;
 
   static String appName = 'App Name';
   static const String agoraAppId = 'c87b710048c049f59570bd1895b7e561';
 
   // Auth
-  static const String loginUri = 'api/vendor/v1/auth/otp/send';
-  static const String otpVerifyUri = 'api/vendor/v1/auth/otp/verify';
-  static const String profileUri = 'api/vendor/v1/auth/profile';
-  static const String logOutUri = 'api/vendor/v1/auth/logout';
+  static const String loginUri = 'api/v1/delivery-boys/auth/otp/send';
+  static const String otpVerifyUri = 'api/v1/delivery-boys/auth/otp/verify';
+  static const String profileUri = 'api/v1/delivery-boys/auth/profile';
+  static const String logOutUri = 'api/v1/delivery-boys/auth/logout';
   static const String updateProfileUri = 'api/vendor/v1/auth/update';
   static const String registerUri = 'api/vendor/v1/auth/register';
+  //dashboard
+  static const String tripCountUri = 'api/v1/delivery-boys/dashboard';
+  static const String sixResturantListUri =
+      'api/v1/delivery-boys/dashboard/six-restaurants';
 
   //-----basic
   static const String businessSettingUri = 'api/v1/basic/settings';

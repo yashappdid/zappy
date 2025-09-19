@@ -57,6 +57,7 @@ dependencies:
   fluttertoast: ^8.2.12
   slider_button: ^2.1.0
   sms_autofill: ^2.4.1
+  flutter_html: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -83,6 +84,7 @@ flutter:
   assets:
     - assets/images/
     - assets/svgs/
+    - assets/lotties/
 
 flutter_assets:
   assets_path: assets/

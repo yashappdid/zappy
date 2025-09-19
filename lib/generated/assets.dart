@@ -98,6 +98,14 @@ class Assets {
   /// assets/images/zaika.png
   static const String imagesZaika = "assets/images/zaika.png";
 
+  /// Assets for lottiesNoDataFound
+  /// assets/lotties/no_data_found.json
+  static const String lottiesNoDataFound = "assets/lotties/no_data_found.json";
+
+  /// Assets for svgsArrowRight
+  /// assets/svgs/arrow-right.svg
+  static const String svgsArrowRight = "assets/svgs/arrow-right.svg";
+
   /// Assets for svgsDrawer
   /// assets/svgs/drawer.svg
   static const String svgsDrawer = "assets/svgs/drawer.svg";

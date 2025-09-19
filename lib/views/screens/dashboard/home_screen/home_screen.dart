@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:slider_button/slider_button.dart';
+import 'package:zappy_rider/controllers/dashboard_controller.dart';
 import 'package:zappy_rider/services/constants.dart';
 import 'package:zappy_rider/services/route_helper.dart';
 import 'package:zappy_rider/services/theme.dart';
@@ -8,8 +12,23 @@ import 'package:zappy_rider/views/base/custom_widget.dart/custom_image.dart';
 import 'package:zappy_rider/views/screens/dashboard/home_screen/components/pickup_items.dart';
 import 'package:zappy_rider/views/screens/drawer_screens/drawer_screens.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Timer.run(() async {
+      final dashCtrl = Get.find<DashBoardController>();
+      await dashCtrl.getTripCount();
+      await dashCtrl.getSixResturantList();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,30 +94,32 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            Row(
-              children: const [
-                Expanded(
-                  child: StatCardPrimary(
-                    title: 'Total Trips',
-                    value: '10',
+            GetBuilder<DashBoardController>(builder: (dashCtrl) {
+              return Row(
+                children: [
+                  Expanded(
+                    child: StatCardPrimary(
+                      title: 'Total Trips',
+                      value: '${dashCtrl.tripModel?.todayTrips ?? '0'}',
+                    ),
                   ),
-                ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: StatCardSecondary(
-                    title: 'Ongoing Trips',
-                    value: '02',
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: StatCardSecondary(
+                      title: 'Ongoing Trips',
+                      value: '${dashCtrl.tripModel?.ongoingTrips ?? '0'}',
+                    ),
                   ),
-                ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: StatCardSecondary(
-                    title: 'Closed Trips',
-                    value: '08',
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: StatCardSecondary(
+                      title: 'Closed Trips',
+                      value: '${dashCtrl.tripModel?.closedTrips ?? '0'}',
+                    ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              );
+            }),
             const SizedBox(height: 16),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),

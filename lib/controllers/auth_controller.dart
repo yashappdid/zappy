@@ -48,6 +48,7 @@ class AuthController extends GetxController implements GetxService {
         name: "login");
     try {
       Response response = await authRepo.login(data: data);
+      log("${{response.body}}");
       if (response.statusCode == 200 && response.body['success']) {
         responseModel =
             ResponseModel(true, '${response.body['message']}', response.body);
@@ -114,6 +115,32 @@ class AuthController extends GetxController implements GetxService {
       }
     } catch (e) {
       log('---- ${e.toString()} ----', name: "ERROR AT getUserProfileData()");
+      responseModel = ResponseModel(false, "$e");
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  ///--------log out-----
+
+  Future<ResponseModel> logOut() async {
+    ResponseModel responseModel;
+    _isLoading = true;
+    update();
+    try {
+      Response response = await authRepo.getLogOut();
+      if (response.statusCode == 200) {
+        log(response.bodyString!, name: "logOut");
+
+        update();
+        responseModel = ResponseModel(true, 'success');
+      } else {
+        ApiChecker.checkApi(response);
+        responseModel = ResponseModel(false, "${response.statusText}");
+      }
+    } catch (e) {
+      log('---- ${e.toString()} ----', name: "ERROR AT logOut()");
       responseModel = ResponseModel(false, "$e");
     }
     _isLoading = false;

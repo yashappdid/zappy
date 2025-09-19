@@ -33,7 +33,7 @@ class CustomButton extends StatelessWidget {
     required this.onTap,
     this.disabledColor,
     this.color,
-    this.height = 45,
+    this.height = 40,
     this.isLoading = false,
     this.radius = 6,
     this.elevation = 0,
@@ -96,6 +96,7 @@ class CustomButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius),
         ),
         child: Container(
+          height: 40,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(2),
             image: !isImageButton

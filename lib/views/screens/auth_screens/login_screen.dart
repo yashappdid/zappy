@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -15,8 +16,10 @@ import 'package:zappy_rider/services/theme.dart';
 import 'package:zappy_rider/views/base/custom_widget.dart/common_button.dart';
 import 'package:zappy_rider/views/screens/auth_screens/otp_verification_screen.dart';
 
+import '../../../controllers/basic_controller.dart';
 import '../../../controllers/otp_autofill_controller.dart';
 import '../../../services/route_helper.dart';
+import '../../base/custom_widget.dart/custom_html_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -138,6 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(height: 20),
                     GetBuilder<AuthController>(builder: (authCtrl) {
                       return CustomButton(
+                        isLoading: authCtrl.isLoading,
                         onTap: () async {
                           Map<String, dynamic> data = {
                             'phone': authCtrl.numberController.text,
@@ -146,11 +150,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                     .getAppSignature(),
                           };
                           log('$data');
-
-                          // ignore: use_build_context_synchronously
-                          Navigator.of(context).push(
-                              getCustomRoute(child: OtpVerificationScreen()));
-                          return;
                           if (_formKey.currentState!.validate()) {
                             authCtrl.login(data: data).then((value) {
                               if (value.isSuccess) {
@@ -207,6 +206,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   fontSize: 11,
                   color: primaryColor,
                 ),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () {
+                    Navigator.of(context).push(
+                      getCustomRoute(
+                        child: const CustomHtmlScreen(
+                          title: 'Terms and Conditions',
+                          bussinessSettingName:
+                              BussinessSettingName.termsAndCondition,
+                        ),
+                      ),
+                    );
+                  },
               ),
               TextSpan(
                 text: " and",
@@ -217,12 +228,24 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               TextSpan(
-                text: " privacy Policy ",
+                text: " Privacy Policy ",
                 style: theme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: 11,
                   color: primaryColor,
                 ),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () {
+                    Navigator.of(context).push(
+                      getCustomRoute(
+                        child: const CustomHtmlScreen(
+                          title: 'Privacy Policy',
+                          bussinessSettingName:
+                              BussinessSettingName.privacyPolicy,
+                        ),
+                      ),
+                    );
+                  },
               ),
               TextSpan(
                 text: "governing the use of the\n Mobile App.",

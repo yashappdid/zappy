@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:zappy_rider/controllers/auth_controller.dart';
+import 'package:zappy_rider/main.dart';
 
+import '../../../services/route_helper.dart';
 import '../../../services/theme.dart';
+import '../../screens/splash_screen/splash_screen.dart';
 import '../custom_widget.dart/common_button.dart';
 
 showLogoutDialogue({required BuildContext context}) async {
@@ -72,16 +77,26 @@ class LogoutDialog extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: CustomButton(
-                color: primaryColor,
-                radius: 6,
-                type: ButtonType.primary,
-                title: 'Yes, Log Me Out',
-                height: 46,
-                onTap: () {
-                  Navigator.pop(context, true);
-                },
-              ),
+              child: GetBuilder<AuthController>(builder: (authCtrl) {
+                return CustomButton(
+                  isLoading: authCtrl.isLoading,
+                  color: primaryColor,
+                  radius: 6,
+                  type: ButtonType.primary,
+                  title: 'Yes, Log Me Out',
+                  height: 46,
+                  onTap: () async {
+                    await authCtrl.logOut();
+                    authCtrl.numberController.clear();
+                    authCtrl.authRepo.clearSharedData();
+                    Navigator.of(navigatorKey.currentContext!)
+                        .pushAndRemoveUntil(
+                      getCustomRoute(child: SplashScreen()),
+                      (route) => false,
+                    );
+                  },
+                );
+              }),
             ),
           ],
         ),
