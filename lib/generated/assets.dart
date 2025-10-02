@@ -26,6 +26,10 @@ class Assets {
   /// assets/images/earn.png
   static const String imagesEarn = "assets/images/earn.png";
 
+  /// Assets for imagesEndTrip
+  /// assets/images/endTrip.png
+  static const String imagesEndTrip = "assets/images/endTrip.png";
+
   /// Assets for imagesExclaim
   /// assets/images/exclaim.png
   static const String imagesExclaim = "assets/images/exclaim.png";

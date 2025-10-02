@@ -1,7 +1,13 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer/main.dart';
 import 'package:toastification/toastification.dart';
+import 'package:zappy_rider/views/screens/dashboard/dashboard_screen.dart';
+import 'package:zappy_rider/views/screens/dashboard/home_screen/home_screen.dart';
+import 'package:zappy_rider/views/screens/dashboard/trip_screens/create_trip_screens/create_trip_screen.dart';
+import 'package:zappy_rider/views/screens/dashboard/trip_screens/trip_detail_screen/trip_detail_screen.dart';
+import 'package:zappy_rider/views/screens/dashboard/trip_screens/trip_screen.dart';
 import 'controllers/one_signal_controller.dart';
 import 'services/constants.dart';
 import 'services/init.dart';
@@ -49,13 +55,12 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return ToastificationWrapper(
       child: MaterialApp(
-        title: AppConstants.appName,
-        navigatorKey: navigatorKey,
-        themeMode: ThemeMode.light,
-        theme: CustomTheme.light,
-        debugShowCheckedModeBanner: false,
-        home: SplashScreen(),
-      ),
+          title: AppConstants.appName,
+          navigatorKey: navigatorKey,
+          themeMode: ThemeMode.light,
+          theme: CustomTheme.light,
+          debugShowCheckedModeBanner: false,
+          home: DashboardScreen()),
     );
   }
 }
